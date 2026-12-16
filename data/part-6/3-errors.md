@@ -164,30 +164,6 @@ Thank you!
 
 Now the `except` block only contains the command `pass`, which doesn't do anything. Python does not allow empty blocks, so the command is necessary.
 
-<programming-exercise name='Reading input' tmcname='part06-17_read_input'>
-
-Please write a function named `read_input`, which asks the user for input until the user types in an integer which falls within the bounds given as arguments to the function. The function should return the final valid integer value typed in by the user.
-
-An example of the function in action:
-
-```python
-number = read_input("Please type in a number: ", 5, 10)
-print("You typed in:", number)
-```
-
-<sample-output>
-
-Please type in a number: **seven**
-You must type in an integer between 5 and 10
-Please type in a number: **-3**
-You must type in an integer between 5 and 10
-Please type in a number: **8**
-You typed in: 8
-
-</sample-output>
-
-</programming-exercise>
-
 ## Typical errors
 
 Here is a selection of typical errors you will likely come across, along with some situations where they may occur.
@@ -313,83 +289,6 @@ Traceback (most recent call last):
 ValueError: The input was negative: -1
 
 </sample-output>
-
-
-<programming-exercise name='Parameter validation' tmcname='part06-18_parameter_validation'>
-
-Please write a function named `new_person(name: str, age: int)`, which creates and returns a tuple containing the data in the arguments. The first element should be the name and the second the age.
-
-If the values stored in the parameter variables are not valid, the function should throw a `ValueError` exception.
-
-Invalid parameters in this case include:
-
-* name is an empty string
-* name contains less than two words
-* name is longer than 40 characters
-* age is a negative number
-* age is greater than 150
-
-</programming-exercise>
-
-<programming-exercise name='Incorrect lottery numbers' tmcname='part06-19_incorrect_lottery_numbers'>
-
-The file `lottery_numbers.csv` containts winning lottery numbers in the following format:
-
-<sample-data>
-
-week 1;5,7,11,13,23,24,30
-week 2;9,13,14,24,34,35,37
-...etc...
-
-</sample-data>
-
-Each line should contain a header `week x`, followed by seven integer numbers which are all between 1 and 39 inclusive.
-
-The file has been corrupted. Lines in the file may contain the following kinds of errors (these exact lines may not be present in the file, but errors in a similar format will be):
-
-The week number is incorrect:
-
-<sample-data>
-
-week zzc;1,5,13,22,24,25,26
-
-</sample-data>
-
-One or more numbers are not correct:
-
-<sample-data>
-
-week 22;1,**,5,6,13,2b,34
-
-</sample-data>
-
-Too few numbers:
-
-<sample-data>
-
-week 13;4,6,17,19,24,33
-
-</sample-data>
-
-The numbers are too small or large:
-
-<sample-data>
-
-week 39;5,9,15,35,39,41,105
-
-</sample-data>
-
-The same number appears twice:
-
-<sample-data>
-
-week 41;5,12,3,35,12,14,36
-
-</sample-data>
-
-Please write a function named `filter_incorrect()`, which creates a file called `correct_numbers.csv`. The file should contain only those lines from the original file which are in the correct format.
-
-</programming-exercise>
 
 <!---
 A quiz to review the contents of this section:

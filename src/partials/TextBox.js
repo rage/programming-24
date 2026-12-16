@@ -6,25 +6,28 @@ import { faInfoCircle, faUserGraduate } from "@fortawesome/free-solid-svg-icons"
 import withSimpleErrorBoundary from "../util/withSimpleErrorBoundary"
 
 const Wrapper = styled.aside`
-  padding 1rem;
-  margin-bottom: 2rem;
-  border-left: 0.2rem solid var(--color);
-  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 2px 1px -1px rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
+  padding: 1.25rem 1.5rem 0.75rem;
+  margin: 0 0 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 `
 
 const StyledIcon = styled(FontAwesomeIcon)`
-  vertical-align: middle;
-  margin-right: 1rem;
-  margin-left: 0.5rem;
+  margin-right: 0.75rem;
   color: var(--color);
 `
 
-const Header = styled.h3`
-  font-size: 1.3rem;
-  font-weight: normal;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #f7f7f9;
+const Header = styled.h2`
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
 `
 
 const Body = styled.div`
@@ -32,8 +35,8 @@ const Body = styled.div`
 `
 
 const variantToColor = {
-  hint: "#528afc",
-  learningObjectives: "#57b181",
+  hint: "#2b4bcc",
+  learningObjectives: "#17794a",
 }
 
 const variantToIcon = {
@@ -45,7 +48,11 @@ const TextBox = (props) => {
   return (
     <Wrapper style={{ "--color": variantToColor[props.variant] }}>
       <Header>
-        <StyledIcon icon={variantToIcon[props.variant]} size="1x" />
+        <StyledIcon
+          icon={variantToIcon[props.variant]}
+          size="1x"
+          aria-hidden="true"
+        />
         {props.name}
       </Header>
       <Body>{props.children}</Body>

@@ -15,10 +15,10 @@ The course is based on the programming MOOC (massive open online course) by the 
 
 The course exercises will be completed in a GitHub Codespace (in your browser) or on your personal device, depending on your preference. Your work will be automatically checked and you will receive points based on your results.
 
+Every part of the material also ends with [practice tasks](/practice-tasks) that you can solve right here in your browser, with instant automatic feedback.
+
 From the very beginning, you will be using **version control** so you become familiar with basic Git workflows such as commit, push and other simple version control activities.
 
 The questions shown in the learning materials on the web pages are provided for reference. The same questions are included in the GitHub assignment.
 
-
 > The original course material is available [here](https://programming-24.mooc.fi/).
-

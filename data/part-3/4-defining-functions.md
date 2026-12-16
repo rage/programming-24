@@ -109,25 +109,6 @@ The purpose of this is to make sure that your solution gets tested on a clean sl
 
 </text-box>
 
-<in-browser-programming-exercise name="Seven Brothers" tmcname="part03-28_seven_brothers">
-
-Please write a function named `seven_brothers`. When the function is called, it should print out the names of the seven brothers in alphabetical order, as in the example below. See the [similarly named exercise in part 1](/part-1/1-getting-started#programming-exercise-fix-the-code-seven-brothers) for more details about the brothers.
-
-
-<sample-output>
-
-Aapo
-Eero
-Juhani
-Lauri
-Simeoni
-Timo
-Tuomas
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
 ## Function arguments
 
 Functions often take one or more _arguments_, which may affect what the function does. For example, the built-in Python functions `print` and `input` take as argument(s) the text that is to be displayed:
@@ -184,37 +165,6 @@ hello(name)
 causes the parameter `target` to be set to the value `"Alan"`.
 
 The names of functions and their parameters follow the same principles as the names of variables. They should be descriptive, and contain primarily lowercase letters and underscore characters. Again, there are some exceptions to these guidelines, but we will ignore those for now.
-
-<in-browser-programming-exercise name="The first character" tmcname="part03-29_first_character">
-
-The exercise contains the outline of the function `first_character`. Please complete it so that it prints out the first character of the string it takes as its argument.
-
-```python
-def first_character(text):
-     # write your code here
-
-# testing the function:
-if __name__ == "__main__":
-    first_character('python')
-    first_character('yellow')
-    first_character('tomorrow')
-    first_character('heliotrope')
-    first_character('open')
-    first_character('night')
-```
-
-<sample-output>
-
-p
-y
-t
-h
-o
-n
-
-</sample-output>
-
-</in-browser-programming-exercise>
 
 <text-box variant='hint' name='Testing your functions with arguments'>
 
@@ -336,139 +286,6 @@ Hello Betty
 </sample-output>
 
 No matter how many different arguments we call the function with, it will always print out the value `"Betty"` stored in the global variable.
-
-<in-browser-programming-exercise name="Mean" tmcname="part03-30_mean">
-
-Please write a function named `mean`, which takes three integer arguments. The function should print out the arithmetic mean of the three arguments.
-
-```python
-mean(5, 3, 1)
-mean(10, 1, 1)
-```
-
-<sample-output>
-
-3.0
-4.0
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Print many times" tmcname="part03-31_print_many_times">
-
-Please write a function named `print_many_times(text, times)`, which takes a string and an integer as arguments. The integer argument specifies how many times the string argument should be printed out:
-
-```python
-print_many_times("hi", 5)
-
-print()
-
-text = "All Pythons, except one, grow up"
-times = 3
-print_many_times(text, times)
-```
-<sample-output>
-
-hi
-hi
-hi
-hi
-hi
-
-All Pythons, except one, grow up.
-All Pythons, except one, grow up.
-All Pythons, except one, grow up.
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="A square of hashes" tmcname="part03-32_square_of_hashes">
-
-Please write a function named `hash_square(length)`, which takes an integer argument. The function prints out a square of hash characters, and the argument specifies the length of the side of the square.
-
-```python
-hash_square(3)
-print()
-hash_square(5)
-```
-
-<sample-output>
-
-<pre>
-###
-###
-###
-
-#####
-#####
-#####
-#####
-#####
-</pre>
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Chessboard" tmcname="part03-33_chessboard">
-
-Please write a function named `chessboard`, which prints out a chessboard made out of ones and zeroes. The function takes an integer argument, which specifies the length of the side of the board. See the examples below for details:
-
-```python
-chessboard(3)
-print()
-chessboard(6)
-```
-
-<sample-output>
-
-<pre>
-101
-010
-101
-
-101010
-010101
-101010
-010101
-101010
-010101
-</pre>
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-
-<in-browser-programming-exercise name="A word squared" tmcname="part03-34_word_squared">
-
-Please write a function named `squared`, which takes a string argument and an integer argument, and prints out a square of characters as specified by the examples below.
-
-```python
-squared("ab", 3)
-print()
-squared("aybabtu", 5)
-```
-
-<sample-output>
-
-<pre>
-aba
-bab
-aba
-
-aybab
-tuayb
-abtua
-ybabt
-uayba
-</pre>
-
-</sample-output>
-
-</in-browser-programming-exercise>
 
 <!---
 A quiz to review the contents of this section:

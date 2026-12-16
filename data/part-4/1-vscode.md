@@ -13,59 +13,13 @@ After this section
 
 </text-box>
 
-Thus far all the exercises on this course have been completed directly on the course pages in embedded editor windows. Programming in the browser is very suitable for the very first steps in programming, but now it is time to start using a separate editor especially made for programming.
+Thus far you have been able to try out your code directly on the course pages in the browser. Programming in the browser is very suitable for the very first steps in programming, but now it is time to start using a separate editor especially made for programming.
 
 There are dozens of different editors that are suited to programming. On this course we will use the [Visual Studio Code](https://code.visualstudio.com/) editor, which has been gaining traction in recent years.
 
-Please install the Visual Studio Code editor on your own computer now. You may also need to install Python and the Visual Studio Code plugin for Python. You will also need the TMC plugin, which will take care of running the tests that go with the exercises. In the TMC plugin, select **Laurea** as the organization and **laurea-python-laurea-spring-2025-Katja-Deepak** as the course.
+Please install the Visual Studio Code editor on your own computer now. You may also need to install Python and the Visual Studio Code plugin for Python. Alternatively, you can work in a GitHub Codespace, which gives you Visual Studio Code with Python already installed, right in your browser.
 
-[Here is a guide](https://www.mooc.fi/en/installation/vscode) to installing and running all of these. Read the instructions on working on and submitting exercises, and then complete the task below:
-
-<programming-exercise name='Hello Visual Studio Code' tmcname='part04-01_hello_visual_studio_code'>
-
-Please write a program which asks the user which editor they are using. The program should keep on asking until the user types in _Visual Studio Code_.
-
-Have a look at the example of expected behaviour below:
-
-<sample-output>
-
-Editor: **Emacs**
-not good
-Editor: **Vim**
-not good
-Editor: **Word**
-awful
-Editor: **Atom**
-not good
-Editor: **Visual Studio Code**
-an excellent choice!
-
-</sample-output>
-
-If the user types in Word or Notepad, the program counters with _awful_. Other unacceptable editor choices receive the reply _not good_.
-
-The program should be case-insensitive in its reactions. That is, the same user input in lowercase, uppercase or mixed case should trigger the same reaction:
-
-<sample-output>
-
-Editor: **NOTEPAD**
-awful
-Editor: **viSUal STudiO cODe**
-an excellent choice!
-
-</sample-output>
-
-Hint: The simplest way to achieve this is converting all characters to the same case. The Python string method `lower` converts a string to lowercase entirely. An example of its use:
-
-```python
-mystring = "Visual Studio CODE"
-if "visual studio code" == mystring.lower():
-    print("this was the string I was looking for!")
-```
-
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block. The same applies to any upcoming exercises that don't explicitly ask for functions.
-
-</programming-exercise>
+[Here is a guide](https://code.visualstudio.com/docs/python/python-tutorial) to installing and running all of these.
 
 ## Executing code
 

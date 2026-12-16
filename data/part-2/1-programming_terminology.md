@@ -152,7 +152,6 @@ if name == "Anna"
 SyntaxError: invalid syntax
 </pre>
 
-
 </sample-output>
 
 ## Debugging
@@ -183,7 +182,7 @@ The problem here is mathematical in nature: division by zero is not allowed, and
 
 Errors during execution are usually rather easy to fix, because the error message states the line of code causing the error. Of course the actual reason for the bug might be somewhere quite different than the line of code causing the error.
 
-Sometimes a bug in the program is revealed because the result the code produces is wrong. Discovering and locating this type of bug can be challenging. In the programming exercises on this course the tests are usually intended to reveal bugs of this type. Before a bug can be fixed, its cause must first be located.
+Sometimes a bug in the program is revealed because the result the code produces is wrong. Discovering and locating this type of bug can be challenging. Automatic tests are usually intended to reveal bugs of this type. Before a bug can be fixed, its cause must first be located.
 
 Programming jargon refers to discovering the causes of bugs as _debugging_. It is an extremely important skill in any programmer's toolbox. Professional programmers often spend more time debugging than writing fresh code.
 
@@ -333,155 +332,10 @@ This example was quite simple, and in such a short program one could probably fi
 
 Debugging print statements are only one tool for debugging programs. We will come back to this subject later on during this course. You should now get into the habit of using debugging print statements to look for mistakes in your code. Programming professionals cannot get by without using them, so it is a very useful tool for beginners as well.
 
-<in-browser-programming-exercise name="Fix the syntax" tmcname="part02-01_fix_syntax" height="400px">
-
-The following program contains several _syntactic errors_. Please fix the program so that the syntax is in order and the program works as specified by the examples below.
-
-```python
-  number = input("Please type in a number: ")
-  if number>100
-    print("The number was greater than one hundred")
-    number - 100
-    print("Now its value has decreased by one hundred)
-     print("Its value is now"+ number)
- print(number + " must be my lucky number!")
- print("Have a nice day!)
-```
-
-<sample-output>
-
-Please type in a number: **13**
-13 must be my lucky number!
-Have a nice day!
-
-</sample-output>
-
-<sample-output>
-
-Please type in a number: **101**
-The number was greater than one hundred
-Now its value has decreased by one hundred
-Its value is now 1
-1 must be my lucky number!
-Have a nice day!
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-
-<in-browser-programming-exercise name="Number of characters" tmcname="part02-02_number_of_characters">
-
-The function `len` can be used to find out the length of a string, among other things. The function returns the number of characters in a string.
-
-Some examples of how this works:
-
-```python
-word = "abcd"
-print(len(word))
-
-print(len("hi there"))
-
-word2 = "howdydoody"
-length = len(word2)
-print(length)
-
-empty_string = ""
-length = len(empty_string)
-print(length)
-```
-
-<sample-output>
-
-4
-8
-10
-0
-
-</sample-output>
-
-Please write a program which asks the user for a word and then prints out the number of characters, if there was more than one typed in.
-
-Examples of expected behaviour:
-
-<sample-output>
-
-Please type in a word: **hey**
-There are 3 letters in the word hey
-Thank you!
-
-</sample-output>
-
-<sample-output>
-
-Please type in a word: **banana**
-There are 6 letters in the word banana
-Thank you!
-
-</sample-output>
-
-<sample-output>
-
-Please type in a word: **b**
-Thank you!
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Typecasting" tmcname="part02-03_typecasting">
-
-When programming in Python, often we need to change the data type of a value. For example, a floating point number can be converted into an integer with the function `int`:
-
-```python
-
-temperature = float(input("Please type in a temperature: "))
-
-print("The temperature is", temperature)
-
-print("...and rounded down it is", int(temperature))
-
-```
-
-<sample-output>
-
-Please type in a temperature: **5.15**
-The temperature is 5.15
-...and rounded down it is 5
-
-</sample-output>
-
-Notice the function always rounds down, and not according to the rounding rules in mathematics. This is an example of a _floor function_.
-
-<sample-output>
-
-Please type in a temperature: **8.99**
-The temperature is 8.99
-...and rounded down it is 8
-
-</sample-output>
-
-Please write a program which asks the user for a floating point number and then prints out the integer part and the decimal part separately. Use the Python `int` function.
-
-You can assume the number given by the user is always greater than zero.
-
-An example of expected behaviour:
-
-<sample-output>
-
-Please type in a number: **1.34**
-Integer part: 1
-Decimal part: 0.34
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
 <!--
 
 A quiz to review the contents of this section:
 
 <quiz id="eb4b41d3-b83b-5815-a1d5-ae9b377aa274"></quiz>
-
 
 -->

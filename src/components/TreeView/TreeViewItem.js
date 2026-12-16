@@ -18,85 +18,64 @@ import withSimpleErrorBoundary from "../../util/withSimpleErrorBoundary"
 const ChildrenList = styled.ul`
   height: calc(var(--open-ratio) * var(--calculated-height) * 1px);
   overflow: hidden;
-  margin-left: 0;
+  margin: 0;
+  padding-left: 1rem;
 `
 
-const ListItem = styled.li`
-  list-style-type: none;
+const ListItem = styled.span`
   margin-bottom: 0;
-  padding: 0.75em;
+  padding: 0.55em 0.75em;
   display: flex;
   align-items: center;
 `
 
-const ListItemLabel = styled.div`
+const ListItemLabel = styled.span`
   flex: 1;
-  padding: 0.3em;
+`
+
+const linkStyles = `
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  line-height: 1.35;
+  transition: background-color 0.15s, color 0.15s;
+  &:hover {
+    text-decoration: none;
+    color: var(--color-text);
+    background-color: var(--color-surface-muted);
+  }
+`
+
+const activeStyles = `
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-strong) !important;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--color-primary);
 `
 
 const NavigationLink = styled(GatsbyLink)`
-  border-left: 0.5em solid white;
-  width: 100%;
-  background-color: white;
-  ${(props) =>
-    props.active === "t" &&
-    `
-    border-color: #f75b4b !important;
-    background-color: #edeaea;
-  `}
-  :hover {
-    text-decoration: none;
-    color: black;
-    background-color: #f5ebeb;
-    border-color: #f5ebeb;
-    //filter: brightness(0.5);
-  }
+  ${linkStyles}
+  ${(props) => props.active === "t" && activeStyles}
 `
 
 const DisabledItem = styled.div`
-  opacity: 0.5;
+  opacity: 0.6;
   width: 100%;
   cursor: default !important;
-  border-left: 0.5em solid white;
 `
 
 const DisabledItemWithLink = styled(GatsbyLink)`
-  opacity: 0.5;
-  width: 100%;
-  border-left: 0.5em solid white;
-  background-color: white;
-  ${(props) =>
-    props.active === "t" &&
-    `
-    border-color: #f75b4b !important;
-    background-color: #edeaea;
-  `}
-  :hover {
-    text-decoration: none;
-    color: black;
-    background-color: #f5ebeb;
-    border-color: #f5ebeb;
-    //filter: brightness(0.5);
-  }
+  ${linkStyles}
+  opacity: 0.6;
+  ${(props) => props.active === "t" && activeStyles}
 `
 
 const ItemTitleWrapper = styled.div`
   display: flex;
   align-items: center;
-
-  a {
-    color: black;
-    text-decoration: none;
-  }
-
-  &.active-section {
-    background-color: #ffdfdf;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    a {
-      color: black;
-    }
-  }
+  margin: 2px 0;
 `
 
 const StyledIcon = styled(FontAwesomeIcon)`
@@ -113,12 +92,18 @@ const StyledChip = styled(Chip)`
 `
 
 const StyledDivider = styled(Divider)`
-  margin: 1em 16px !important;
+  margin: 1em 0.5rem !important;
 `
 
-const Centered = styled.div`
-  text-align: center;
-  margin-bottom: 0.5rem;
+const Centered = styled.li`
+  list-style: none;
+  margin: 0.5rem 0 0.25rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 `
 
 class TreeViewItem extends React.Component {
@@ -146,7 +131,7 @@ class TreeViewItem extends React.Component {
       return (
         <Centered>
           <StyledDivider />
-          <b>{this.props.item.title}</b>
+          {this.props.item.title}
         </Centered>
       )
     }
@@ -160,6 +145,9 @@ class TreeViewItem extends React.Component {
             if (this.props.item.path === "/") {
               active = location.pathname === this.props.item.path
             }
+            const normalise = (p) => (p || "").replace(/\/$/, "")
+            const exact =
+              normalise(location.pathname) === normalise(this.props.item.path)
             return (
               <Motion
                 style={{
@@ -167,7 +155,7 @@ class TreeViewItem extends React.Component {
                 }}
               >
                 {({ openRatio }) => (
-                  <React.Fragment>
+                  <li style={{ listStyle: "none" }}>
                     <ItemTitleWrapper
                       className={`nav-item-${this.props.item.title
                         .toLowerCase()
@@ -183,6 +171,7 @@ class TreeViewItem extends React.Component {
                       <LinkWrapper
                         to={this.props.item.path || "#"}
                         active={active ? "t" : "f"}
+                        aria-current={exact ? "page" : undefined}
                         disabled={this.props.item.tba}
                       >
                         <ListItem onClick={this.onClick}>
@@ -210,7 +199,7 @@ class TreeViewItem extends React.Component {
                         ))}
                       </ChildrenList>
                     )}
-                  </React.Fragment>
+                  </li>
                 )}
               </Motion>
             )
