@@ -11,6 +11,8 @@ const courseSettings = {
   tmcOrganization: "laurea",
   bannerPath: "banner.svg",
   showExerciseDescriptionWhenNotLoggedIn: true,
+  // Show the reference solutions of the in-browser practice tasks to students
+  showPracticeSolutions: false,
   courseVariants: [
     // {
     //   tmcOrganization: "hbc",

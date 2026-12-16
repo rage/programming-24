@@ -2,7 +2,7 @@ import React, { Fragment } from "react"
 import { graphql } from "gatsby"
 import styled from "styled-components"
 import rehypeReact from "rehype-react"
-import { navigate, Link, withPrefix } from "gatsby"
+import { navigate, Link } from "gatsby"
 import { Helmet } from "react-helmet"
 
 import Layout from "./Layout"
@@ -20,7 +20,7 @@ import Container from "../components/Container"
 import { loggedIn } from "../services/moocfi"
 import { capitalizeFirstLetter } from "../util/strings"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faArrowCircleUp as icon } from "@fortawesome/free-solid-svg-icons"
+import { faArrowLeft as icon } from "@fortawesome/free-solid-svg-icons"
 import EndOfSubSection from "../components/EndOfSubSection"
 import { tryToScrollToSelector } from "../util/dom"
 
@@ -32,14 +32,21 @@ const StyledIcon = styled(FontAwesomeIcon)`
 const ContentWrapper = styled.article``
 
 const UpLink = styled(Link)`
-  color: #332c2cb3 !important;
-  font-weight: bold;
-  margin-bottom: 1rem !important;
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong) !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
 
   :hover {
     text-decoration: none;
-    color: #805050b3 !important;
+    background: #dbe3ff;
   }
 `
 
@@ -108,7 +115,7 @@ export default class CourseContentTemplate extends React.Component {
                 <Container>
                   <ContentWrapper>
                     <UpLink to={parentSectionPath}>
-                      <StyledIcon icon={icon} />
+                      <StyledIcon icon={icon} aria-hidden="true" />
                       {parentSectionName}
                     </UpLink>
                     <h1>{frontmatter.title}</h1>

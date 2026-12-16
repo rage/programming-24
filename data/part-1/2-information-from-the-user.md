@@ -51,22 +51,6 @@ It is a common international programming practice to name variables in English, 
 
 </text-box>
 
-<in-browser-programming-exercise name="Name twice" tmcname="part01-06_name_twice">
-
-Please write a program which asks for the user's name and then prints it twice, on two consecutive lines.
-
-An example of the how the program should function:
-
-<sample-output>
-
-What is your name? **Paul**
-Paul
-Paul
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
 ## Referencing a variable
 
 A single variable can be referred to many times in a program:
@@ -106,21 +90,6 @@ What is your name? **Ellen Example**
 Hi Ellen Example! Let me make sure: your name is Ellen Example?
 
 </sample-output>
-
-<in-browser-programming-exercise name="Name and exclamation marks" tmcname="part01-07_name_and_exclamation_marks">
-
-Please write a program which asks for the user's name and then prints it out twice on a single line so that there is an exclamation mark at the beginning of the line, another between the two names and a third one at the end of the line.
-
-The program should function as follows:
-
-<sample-output>
-
-What is your name? **Paul**
-!Paul!Paul!
-
-</sample-output>
-
-</in-browser-programming-exercise>
 
 ## More than one input
 
@@ -190,59 +159,6 @@ Please type in a new address: **Programmer's Walk 23**
 Your address is now Programmer's Walk 23
 
 </sample-output>
-
-<in-browser-programming-exercise name="Name and address" tmcname="part01-08_name_and_address">
-
-Please write a program which asks for the user's name and address. The program should also print out the given information, as follows:
-
-<sample-output>
-
-Given name: **Steve**
-Family name: **Sanders**
-Street address: **91 Station Road**
-City and postal code: **London EC05 6AW**
-Steve Sanders
-91 Station Road
-London EC05 6AW
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Fix the code: Utterances" tmcname="part01-09_utterances">
-
-Here is a program which should ask for three utterances and print them out, like so:
-
-<sample-output>
-
-The 1st part: **hickory**
-The 2nd part: **dickory**
-The 3rd part: **dock**
-hickory-dickory-dock!
-
-</sample-output>
-
-However, there is something wrong with the code below. Please fix it.
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Story" tmcname="part01-10_story">
-
-Please write a program which prints out the following story. The user gives a name and a year, which should be inserted into the printout.
-
-<sample-output>
-
-Please type in a name: **Mary**
-Please type in a year: **1572**
-
-Mary is a valiant knight, born in the year 1572. One morning Mary woke up to an awful racket: a dragon was approaching the village. Only Mary could save the village's residents.
-
-</sample-output>
-
-The story should change according to the input given by the user.
-
-
-</in-browser-programming-exercise>
 
 <!--
 

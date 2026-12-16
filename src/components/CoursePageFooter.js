@@ -3,10 +3,8 @@ import styled from "styled-components"
 import PagesInThisSection from "../partials/PagesInThisSection"
 import withSimpleErrorBoundary from "../util/withSimpleErrorBoundary"
 
-const CoursePageFooterWrapper = styled.footer`
-  background-color: white;
-  color: black;
-  padding: 3rem;
+const CoursePageFooterWrapper = styled.div`
+  padding: 1rem 0 2rem;
 `
 
 const CoursePageFooterContent = styled.div`
@@ -22,7 +20,11 @@ class CoursePageFooter extends React.Component {
       <CoursePageFooterWrapper>
         <CoursePageFooterContent>
           <PagesInThisSection
-            style={{ width: "400px", fontSize: "0.8rem", margin: 0 }}
+            style={{
+              width: "min(100% - 2.5rem, 30rem)",
+              fontSize: "0.95rem",
+              margin: 0,
+            }}
           />
         </CoursePageFooterContent>
       </CoursePageFooterWrapper>

@@ -291,62 +291,9 @@ In its simplicity the comma notation of the `print` command can often be useful,
 
 <text-box variant="hint" name="F-strings and Python versions">
 
-If you are using an older version of Python, f-strings may not work. They were introduced in Python version 3.6. Later on during the course you will install Python on your own computer. Unfortunately, the more modern versions of Python are not always available for older operating systems. If that is the case with your computer, when there are exercises requiring the use of f-strings, you can always try them out in the in-browser exercise templates in these early parts of this course.
+If you are using an older version of Python, f-strings may not work. They were introduced in Python version 3.6. Later on during the course you will install Python on your own computer. Unfortunately, the more modern versions of Python are not always available for older operating systems. If that is the case with your computer, when there are exercises requiring the use of f-strings, you can always try them out in the in-browser practice tasks on the course pages.
 
 </text-box>
-
-<in-browser-programming-exercise name="Extra space" tmcname="part01-10b_extra_space" height=400px>
-
-Your friend is working on an app for jobseekers. She sends you this bit of code:
-
-```python
-name = "Tim Tester"
-age = 20
-skill1 = "python"
-level1 = "beginner"
-skill2 = "java"
-level2 = "veteran"
-skill3 = "programming"
-level3 = "semiprofessional"
-lower = 2000
-upper = 3000
-
-print("my name is ", name, " , I am ", age, "years old")
-print("my skills are")
-print("- ", skill1, " (", level1, ")")
-print("- ", skill2, " (", level2, ")")
-print("- ", skill3, " (", level3, " )")
-print("I am looking for a job with a salary of", lower, "-", upper, "euros per month")
-```
-
-The program should print out _exactly_ the following:
-
-<sample-output>
-
-<pre>
-my name is Tim Tester, I am 20 years old
-
-my skills are
- - python (beginner)
- - java (veteran)
- - programming (semiprofessional)
-
-I am looking for a job with a salary of 2000-3000 euros per month
-</pre>
-
-</sample-output>
-
-The code works almost correctly, but not quite. This exercise has very strict tests, which check the output for every single bit of whitespace.
-
-Please fix the code so that the printout looks right. Notice especially how the comma notation in the `print` command automatically inserts a space around the different comma-separated parts.
-
-The easiest way to transform the code so that it meets requirements is to use f-strings.
-
-Hint: you can print an empty line by adding an empty `print` command, or by adding the newline character `\n` into your string.
-
-Do remember to be extra careful when formatting printouts also in the future on this course. Some of the exercises have tests that require your output to be exactly as specified in the examples given. For example, please use actual whitespace characters in your code, instead of ASCII character codes for whitespace, or some such.
-
-</in-browser-programming-exercise>
 
 ## Floating point numbers
 
@@ -368,78 +315,6 @@ print(f"Mean: {mean}")
 Mean: 1.6233333333333333
 
 </sample-output>
-
-<in-browser-programming-exercise name="Arithmetics" tmcname="part01-11_arithmetics">
-
-This program already contains two integer variables, `x` and `y`:
-
-```python
-x = 27
-y = 15
-```
-
-Please complete the program so that it also prints out the following:
-
-<sample-output>
-
-27 + 15 = 42
-27 - 15 = 12
-27 * 15 = 405
-27 / 15 = 1.8
-
-</sample-output>
-
-The program should work correctly even if the values of the variables are changed. That is, if the first two lines are replaced with this
-
-```python
-x = 4
-y = 9
-```
-
-the program should print out the following:
-
-<sample-output>
-
-4 + 9 = 13
-4 - 9 = -5
-4 * 9 = 36
-4 / 9 = 0.4444444444444444
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Fix the code: Print a single line" tmcname="part01-12_print_a_single_line">
-
-Each `print` command usually prints out a line of its own, complete with a change of line at the end. However, if the `print` command is given an additional argument `end = ""`, it will not print a line change.
-
-For example:
-
-```python
-print("Hi ", end="")
-print("there!")
-```
-
-<sample-output>
-
-Hi there!
-
-</sample-output>
-
-Please fix this program so that the entire calculation, complete with result, is printed out on a single line. Do not change the number of `print` commands used.
-
-```python
-
-print(5)
-print(" + ")
-print(8)
-print(" - ")
-print(4)
-print(" = ")
-print(5 + 8 - 4)
-```
-
-</in-browser-programming-exercise>
 
 <!--
 

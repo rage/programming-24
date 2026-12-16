@@ -22,7 +22,6 @@
 
 import Test from "./Test"
 import PagesInThisSection from "./PagesInThisSection"
-import ProgrammingExercise from "./ProgrammingExercise"
 import TextBox from "./TextBox"
 import SampleData from "./SampleData"
 import SampleOutput from "./SampleOutput"
@@ -33,8 +32,6 @@ import PleaseLogin from "./PleaseLogin"
 import FloatImageRight from "./FloatImageRight"
 import CodeStatesVisualizer from "./CodeStatesVisualizer"
 import PdfSlideshow from "./PdfSlideshow"
-import ExercisesInThisSection from "./ExercisesInThisSection"
-import ExercisesInAllSections from "./ExercisesInAllSections"
 import AbStudy from "./AbStudy"
 import MoodleExercise from "./MoodleExercise"
 import SqlTrainerExercise from "./SqlTrainerExercise"
@@ -64,17 +61,17 @@ import OnlyForCourseVariant from "./OnlyForCourseVariant"
 import OnlyForNotLoggedIn from "./OnlyForNotLoggedIn"
 import Points from "./Points"
 import GoogleFormLink from "./GoogleFormLink"
-import InBrowserProgrammingExercise from "./InBrowserProgrammingExercise"
 import WorkshopSchedule from "./WorkshopSchedule"
 import Summary from "./Summary"
 import Button from "../components/Button"
 import Vocabulary from "./Vocabulary"
+import PracticeTasks from "./PracticeTasks"
 import VocabularyWord from "./Vocabulary/VocabularyWord"
 
 const mapping = () => ({
   test: Test,
   "pages-in-this-section": PagesInThisSection,
-  "programming-exercise": ProgrammingExercise,
+  "practice-tasks": PracticeTasks,
   "text-box": TextBox,
   "sample-data": SampleData,
   "sample-output": SampleOutput,
@@ -82,8 +79,6 @@ const mapping = () => ({
   "float-image-right": FloatImageRight,
   "code-states-visualizer": CodeStatesVisualizer,
   "pdf-slideshow": PdfSlideshow,
-  "exercises-in-this-section": ExercisesInThisSection,
-  "exercises-in-all-sections": ExercisesInAllSections,
   "ab-study": AbStudy,
   "only-for-ab-group": OnlyForAbGroup,
   "only-for-course-variant": OnlyForCourseVariant,
@@ -94,7 +89,6 @@ const mapping = () => ({
   "moodle-exercise": MoodleExercise,
   "sqltrainer-exercise": SqlTrainerExercise,
   "google-form-link": GoogleFormLink,
-  "in-browser-programming-exercise": InBrowserProgrammingExercise,
   "workshop-schedule": WorkshopSchedule,
   "vocabulary-word": VocabularyWord,
   vocabulary: Vocabulary,

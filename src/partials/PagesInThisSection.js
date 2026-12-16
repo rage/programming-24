@@ -1,66 +1,78 @@
-import React, { Fragment } from "react"
+import React from "react"
 import PagesContext from "../contexes/PagesContext"
 import { normalizeExerciseId, nthIndex } from "../util/strings"
 import { Link } from "gatsby"
 import styled from "styled-components"
 import { withTranslation } from "react-i18next"
-import { Divider, Paper } from "@material-ui/core"
 import withSimpleErrorBoundary from "../util/withSimpleErrorBoundary"
 
 const PagesList = styled.ol`
   padding-left: 0;
-  margin-bottom: 0;
-
-  a {
-    text-decoration: none;
-  }
+  margin: 0;
+  list-style: none;
+  counter-reset: page;
 `
 
 const Page = styled.li`
-  margin: 0.5rem;
-  padding: 1em;
-  list-style-type: none;
-  color: black;
-  text-decoration: none;
-  border-radius: 10px;
-
-  ${(props) =>
-    props.currentPage &&
-    `
-    background-color: black;
-    border-radius: 0.25rem;
-    color: white;
-
-    :hover {
-      background-color: #380C0E !important;
-      color: white !important;
-    }
-  `}
-  :hover {
-    background-color: #f5ebeb;
-    color: black;
-  }
+  margin: 0;
+  counter-increment: page;
 `
 
 const StyledLink = styled(Link)`
-  :hover {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  line-height: 1.35;
+  transition: background-color 0.15s;
+
+  &::before {
+    content: counter(page);
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  &:hover {
     text-decoration: none;
+    color: var(--color-text);
+    background-color: var(--color-surface-muted);
+  }
+
+  &[aria-current="page"] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+    font-weight: 600;
+  }
+
+  &[aria-current="page"]::before {
+    background: var(--color-primary);
+    color: #fff;
   }
 `
 
-const Title = styled.div`
-  margin-bottom: 0.35em;
-  color: rgba(0, 0, 0, 0.87);
-  font-size: 1.5em;
-  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
-  font-weight: 400;
-  line-height: 1.33;
-  letter-spacing: 0em;
+const Title = styled.h2`
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
 `
 
-const StyledPaper = styled(Paper)`
-  padding: 1em;
-  margin-bottom: 2em;
+const Card = styled.nav`
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 `
 
 const PagesInThisSection = ({ style, t }) => (
@@ -83,21 +95,21 @@ const PagesInThisSection = ({ style, t }) => (
         })
 
       return (
-        <StyledPaper style={style}>
+        <Card style={style} aria-label={t("inThisSection")}>
           <Title>{t("inThisSection")}</Title>
           <PagesList>
-            {sectionPages.map((page, i) => (
-              <Fragment key={`page-${normalizeExerciseId(page.title)}`}>
-                <StyledLink to={page.path}>
-                  <Page key={page.path} currentPage={page.path === currentPath}>
-                    {i + 1}. {page.title}
-                  </Page>
+            {sectionPages.map((page) => (
+              <Page key={`page-${normalizeExerciseId(page.title)}`}>
+                <StyledLink
+                  to={page.path}
+                  aria-current={page.path === currentPath ? "page" : undefined}
+                >
+                  {page.title}
                 </StyledLink>
-                {i !== sectionPages.length - 1 && <Divider variant="middle" />}
-              </Fragment>
+              </Page>
             ))}
           </PagesList>
-        </StyledPaper>
+        </Card>
       )
     }}
   </PagesContext.Consumer>

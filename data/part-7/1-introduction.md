@@ -93,5 +93,3 @@ Once activated, you get free access to premium GitHub tools and services, includ
 To practice GitHub in a guided, interactive way, complete the **GitHub Skills: Introduction to GitHub** course:
 
 🔗 [GitHub Skills: Introduction to GitHub](https://github.com/skills/introduction-to-github)
-
-

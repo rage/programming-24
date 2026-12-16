@@ -4,7 +4,7 @@ import Helmet from "react-helmet"
 import Sidebar from "../components/Sidebar"
 import ContentArea from "../components/ContentArea"
 import TopBar from "../components/TopBar"
-import { StaticQuery, graphql, withPrefix } from "gatsby"
+import { StaticQuery, graphql } from "gatsby"
 // import Pheromones from "../util/pheromones"
 import styled from "styled-components"
 import "./reboot.css"
@@ -18,7 +18,6 @@ import "@fortawesome/fontawesome-svg-core/styles.css"
 
 import { config as fontAwesomeConfig } from "@fortawesome/fontawesome-svg-core"
 import Footer from "../components/Footer"
-import PointsBalloon from "../components/PointsBalloon"
 import {
   MEDIUM_SIDEBAR_WIDTH,
   LARGE_SIDEBAR_WIDTH,
@@ -40,15 +39,21 @@ const layoutQuery = graphql`
 `
 
 const Wrapper = styled.div`
+  min-height: 100vh;
   ${(props) =>
     props.mobileMenuOpen &&
     `
-    height: 100vh;
-    overflow: hidden;
+    @media only screen and (max-width: ${SMALL_MEDIUM_BREAKPOINT}) {
+      height: 100vh;
+      overflow: hidden;
+    }
   `}
 `
 
 const SidebarPush = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   @media only screen and (min-width: ${SMALL_MEDIUM_BREAKPOINT}) {
     margin-left: ${LARGE_SIDEBAR_WIDTH};
   }
@@ -99,6 +104,12 @@ class Layout extends React.Component {
     })
   }
 
+  closeMobileMenu = () => {
+    if (this.state.mobileMenuOpen) {
+      this.setState({ mobileMenuOpen: false })
+    }
+  }
+
   render() {
     const { children } = this.props
 
@@ -123,20 +134,24 @@ class Layout extends React.Component {
                     {
                       name: "keywords",
                       content:
-                        "ohjelmointi, python, programming, CS1, MOOC, 2024, ohjelmointikurssi, open, free, university of helsinki",
+                        "python, programming, course, beginners, Laurea, CS1",
                     },
                   ]}
                 />
+                <a className="skip-link" href="#main-content">
+                  Skip to main content
+                </a>
                 <Sidebar
                   mobileMenuOpen={this.state.mobileMenuOpen}
                   toggleMobileMenu={this.toggleMobileMenu}
+                  closeMobileMenu={this.closeMobileMenu}
                 />
                 <SidebarPush>
-                  <TopBar />
-                  <ContentArea mobileMenuOpen={this.state.mobileMenuOpen}>
-                    {children}
-                  </ContentArea>
-                  <PointsBalloon />
+                  <TopBar
+                    mobileMenuOpen={this.state.mobileMenuOpen}
+                    toggleMobileMenu={this.toggleMobileMenu}
+                  />
+                  <ContentArea>{children}</ContentArea>
                   <Footer />
                 </SidebarPush>
               </Wrapper>

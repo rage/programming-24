@@ -6,3 +6,7 @@ yarn-error.log
 # Build directory
 /public
 .DS_Store
+
+# Claude Code local files
+.claude/
+CLAUDE.local.md

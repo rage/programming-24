@@ -1,35 +1,51 @@
+/*
+ * Global design tokens and base styles.
+ * Colours are chosen so that body text and interactive elements meet
+ * WCAG 2.2 AA contrast (4.5:1 for text, 3:1 for UI components).
+ */
 :root {
-  --blue: #007bff;
-  --indigo: #6610f2;
-  --purple: #6f42c1;
-  --pink: #e83e8c;
-  --red: #dc3545;
-  --orange: #fd7e14;
-  --yellow: #ffc107;
-  --green: #28a745;
-  --teal: #20c997;
-  --cyan: #17a2b8;
-  --white: #fff;
-  --gray: #6c757d;
-  --gray-dark: #343a40;
-  --primary: #007bff;
-  --secondary: #6c757d;
-  --success: #28a745;
-  --info: #17a2b8;
-  --warning: #ffc107;
-  --danger: #dc3545;
-  --light: #f8f9fa;
-  --dark: #343a40;
-  --breakpoint-xs: 0;
-  --breakpoint-sm: 576px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 992px;
-  --breakpoint-xl: 1200px;
-  --font-family-sans-serif: -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, Noto Sans, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  --color-bg: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f9;
+  --color-text: #1b2233;
+  --color-text-muted: #4a5468;
+  --color-border: #dde2ec;
+  --color-border-strong: #b8c0d2;
+
+  --color-primary: #2b4bcc;
+  --color-primary-strong: #1d358f;
+  --color-primary-soft: #e8edff;
+  --color-accent: #b4342a;
+  --color-accent-soft: #fdecea;
+
+  --color-success: #17794a;
+  --color-success-soft: #e3f5eb;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-warning-soft: #fff6dc;
+  --color-focus: #1d358f;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.08);
+  --shadow: 0 4px 12px rgba(17, 24, 39, 0.08), 0 1px 3px rgba(17, 24, 39, 0.06);
+
+  --header-height: 4rem;
+  --content-width: 48rem;
+
+  --font-family-sans-serif: "Open Sans", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-family-heading: system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-family-monospace: "Roboto Mono", SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Kept for backwards compatibility with older components */
+  --primary: var(--color-primary);
+  --danger: var(--color-danger);
+  --success: var(--color-success);
 }
 
 *,
@@ -39,31 +55,35 @@
 }
 
 html {
-  font-family: sans-serif;
+  font-family: var(--font-family-sans-serif);
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
-  -ms-overflow-style: scrollbar;
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, Noto Sans, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  font-size: 18px;
+  font-family: var(--font-family-sans-serif);
+  font-size: 1.0625rem;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.65;
   text-align: left;
-  background-color: white;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 p {
-  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, Noto Sans, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  font-size: 18px;
-  line-height: 1.5;
-  color: #333333;
+  font-family: var(--font-family-sans-serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+li {
+  line-height: 1.65;
 }
 
 table {
@@ -78,14 +98,53 @@ table {
   }
 }
 
-.js-focus-visible :focus:not([data-focus-visible-added]) {
+/* ---------- Focus: always visible for keyboard users ---------- */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.js-focus-visible :focus:not(.focus-visible) {
   outline: none;
 }
 
-.focus-visible {
-  border: solid 2px #3a539b;
+.js-focus-visible .focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-strong);
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Headings ---------- */
 h1,
 h2,
 h3,
@@ -98,38 +157,41 @@ h6,
 .h4,
 .h5,
 .h6 {
+  margin-top: 0;
   margin-bottom: 1rem;
-  font-family: 'Roboto Slab', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, Noto Sans, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  font-weight: 500;
-  line-height: 1.2;
-  color: inherit;
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
 }
 
 h1,
 .h1 {
-  font-size: 2.5rem;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  letter-spacing: -0.02em;
 }
 
 h2,
 .h2 {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+  margin-top: 2.5rem;
 }
 
 h3,
 .h3 {
-  font-size: 1.75rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.45rem);
+  margin-top: 2rem;
 }
 
 h4,
 .h4 {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
 }
 
 h5,
 .h5 {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
 }
 
 h6,
@@ -137,17 +199,28 @@ h6,
   font-size: 1rem;
 }
 
-p a {
-  color: rgba(0, 0, 0, 0.84) !important;
-  text-decoration: none;
-  box-shadow: inset 0 -3px 0 0 rgba(25, 118, 210, 0.5);
-  transition: box-shadow 0.3s;
+/* ---------- Links: underlined so they are not identified by colour alone ---------- */
+a {
+  color: var(--color-primary);
 }
 
-p a:hover {
-  color: rgba(0, 0, 0, 0.84) !important;
-  text-decoration: none;
-  box-shadow: inset 0 -3px 0 0 rgba(25, 118, 210, 0.8);
+a:hover {
+  color: var(--color-primary-strong);
+}
+
+p a,
+li a {
+  color: var(--color-primary) !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 0.15s, color 0.15s;
+}
+
+p a:hover,
+li a:hover {
+  color: var(--color-primary-strong) !important;
+  text-decoration-thickness: 2px;
 }
 
 img + p {
@@ -158,4 +231,56 @@ img {
   margin-bottom: 2rem;
   max-width: 100%;
   height: auto;
+  border-radius: var(--radius-sm);
+}
+
+code {
+  font-family: var(--font-family-monospace);
+}
+
+.gatsby-highlight {
+  margin-bottom: 2rem;
+}
+
+.gatsby-highlight pre {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.gatsby-highlight code.language-text {
+  padding: 0.2rem !important;
+  margin-right: 0.4rem;
+  padding-left: 0.4rem !important;
+}
+
+.gatsby-highlight code,
+.gatsby-highlight pre {
+  background-color: var(--color-surface) !important;
+}
+
+:not(pre) > code[class*="language-"] {
+  background-color: var(--color-surface-muted) !important;
+  color: #1b2233 !important;
+  border-radius: 4px;
+  padding: 0.1em 0.35em !important;
+  white-space: pre-wrap;
+}
+
+@media only screen and (min-width: 550px) {
+  .singleline-code > code {
+    white-space: nowrap !important;
+  }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

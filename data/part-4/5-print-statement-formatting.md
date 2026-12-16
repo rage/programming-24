@@ -47,7 +47,6 @@ HiMarkyour age is37years
 
 </sample-output>
 
-
 The argument `sep=""` is a _keyword argument_, and its name is short for _separator_. It specifies that the other arguments should now be separated by an empty string. You can set the separator to any string you like. For example, if you wanted each argument on a separate line, you could set the separator to `"\n"`, which is the newline character:
 
 ```python
@@ -145,28 +144,6 @@ Hi Larry, you are 48 years of age, and you live in Palo Alto
 </sample-output>
 
 You can think of an f-string as a sort of function, which creates a normal string based on the "arguments" within the curly brackets.
-
-<programming-exercise name='Integers to strings' tmcname='part04-32_integers_to_strings'>
-
-Please write a function named `formatted`, which takes a list of floating point numbers as its argument. The function returns a new list, which contains each element of the original list in string format, rounded to two decimal points. The order of the items in the list should remain unchanged.
-
-_Hint: use f-strings to format the floating point numbers into suitable strings._
-
-An example of expected beahviour:
-
-```python
-my_list = [1.234, 0.3333, 0.11111, 3.446]
-new_list = formatted(my_list)
-print(new_list)
-```
-
-<sample-output>
-
-['1.23', '0.33', '0.11', '3.45']
-
-</sample-output>
-
-</programming-exercise>
 
 <!---
 A quiz to review the contents of this section:

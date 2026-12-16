@@ -100,32 +100,6 @@ print(len(my_list))
 
 </sample-output>
 
-
-<programming-exercise name='Change the value of an item' tmcname='part04-12_change_value_of_item'>
-
-Please write a program which initialises a list with the values `[1, 2, 3, 4, 5]`. Then the program should ask the user for an index and a new value, replace the value at the given index, and print the list again. This should be looped over until the user gives -1 for the index. You can assume all given index values will fall within your list.
-
-An example execution of the program:
-
-<sample-output>
-
-Index: **0**
-New value: **10**
-[10, 2, 3, 4, 5]
-Index: **2**
-New value: **250**
-[10, 2, 250, 4, 5]
-Index: **4**
-New value: **-45**
-[10, 2, 250, 4, -45]
-Index: **-1**
-
-</sample-output>
-
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
-
-</programming-exercise>
-
 ## Adding items to a list
 
 The `append` method adds items to the end of a list. It works like this:
@@ -176,26 +150,6 @@ Shoe sizes:
 [37, 44, 40, 28]
 
 </sample-output>
-
-<programming-exercise name='Add items to a list' tmcname='part04-13_add_items_to_list'>
-
-Please write a program which first asks the user for the number of items to be added. Then the program should ask for the given number of values, one by one, and add them to a list in the order they were typed in. Finally, the list is printed out.
-
-An example of expected behaviour:
-
-<sample-output>
-
-How many items: **3**
-Item 1: **10**
-Item 2: **250**
-Item 3: **34**
-[10, 250, 34]
-
-</sample-output>
-
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
-
-</programming-exercise>
 
 ## Adding to a specific location
 
@@ -302,36 +256,6 @@ print(my_list)
 
 </sample-output>
 
-<programming-exercise name='Addition and removal' tmcname='part04-14_addition_and_removal'>
-
-Please write a program which asks the user to choose between addition and removal. Depending on the choice, the program _adds an item to_ or _removes an item from_ the end of a list. The item that is added must always be one greater than the last item in the list. The first item to be added must be 1.
-
-The list is printed out in the beginning and after each operation. Have a look at the example execution below:
-
-<sample-output>
-
-The list is now []
-a(d)d, (r)emove or e(x)it: **d**
-The list is now [1]
-a(d)d, (r)emove or e(x)it: **d**
-The list is now [1, 2]
-a(d)d, (r)emove or e(x)it: **d**
-The list is now [1, 2, 3]
-a(d)d, (r)emove or e(x)it: **r**
-The list is now [1, 2]
-a(d)d, (r)emove or e(x)it: **d**
-The list is now [1, 2, 3]
-a(d)d, (r)emove or e(x)it: **x**
-Bye!
-
-</sample-output>
-
-You may assume that, if the list is empty, there will not be an attempt to remove items.
-
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
-
-</programming-exercise>
-
 If the specified item is not in the list, the `remove` function causes an error. Just like with strings, we can check for the presence of an item with the `in` operator:
 
 ```python
@@ -349,25 +273,6 @@ if 2 in my_list:
 The list contains item 1
 
 </sample-output>
-
-<programming-exercise name='Same word twice' tmcname='part04-15_same_word_twice'>
-
-Please write a program which asks the user for words. If the user types in a word for the second time, the program should print out the number of different words typed in, and exit.
-
-<sample-output>
-
-Word: **once**
-Word: **upon**
-Word: **a**
-Word: **time**
-Word: **upon**
-You typed in 4 different words
-
-</sample-output>
-
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
-
-</programming-exercise>
 
 ## Sorting lists
 
@@ -413,39 +318,6 @@ print(in_order)
 [1, 2, 2, 4, 5]
 
 </sample-output>
-
-<programming-exercise name='List twice' tmcname='part04-16_list_twice'>
-
-Please write a program which asks the user to type in values and adds them to a list. After each addition, the list is printed out in two different ways:
-- in the order the items were added
-- ordered from smallest to greatest
-
-The program exits when the user types in 0.
-
-An example of expected behaviour:
-
-<sample-output>
-
-New item: **3**
-The list now: [3]
-The list in order: [3]
-New item: **1**
-The list now: [3, 1]
-The list in order: [1, 3]
-New item: **9**
-The list now: [3, 1, 9]
-The list in order: [1, 3, 9]
-New item: **5**
-The list now: [3, 1, 9, 5]
-The list in order: [1, 3, 5, 9]
-New item: **0**
-Bye!
-
-</sample-output>
-
-**NB:** this exercise doesn't ask you to write any functions, so you should __not__ place any code within an `if __name__ == "__main__"` block.
-
-</programming-exercise>
 
 ## Maximum, minimum and sum
 
@@ -622,67 +494,6 @@ weights = input_numbers()
 print("Heights:")
 heights = input_numbers()
 ```
-
-<programming-exercise name='The length of a list' tmcname='part04-17_length_of_list'>
-
-Please write a function named `length` which takes a list as its argument and returns the length of the list.
-
-```python
-my_list = [1, 2, 3, 4, 5]
-result = length(my_list)
-print("The length is", result)
-
-# the list given as an argument doesn't need to be stored in any variable
-result = length([1, 1, 1, 1])
-print("The length is", result)
-```
-
-<sample-output>
-
-The length is 5
-The length is 4
-
-</sample-output>
-
-</programming-exercise>
-
-<programming-exercise name='Arithmetic mean' tmcname='part04-18_mean'>
-
-Please write a function named `mean`, which takes a list of integers as an argument. The function returns the arithmetic mean of the values in the list.
-
-```python
-my_list = [1, 2, 3, 4, 5]
-result = mean(my_list))
-print("mean value is", result)
-```
-
-<sample-output>
-
-mean value is 3.0
-
-</sample-output>
-
-</programming-exercise>
-
-<programming-exercise name='The range of a list' tmcname='part04-19_range_of_list'>
-
-Please write a function named  `range_of_list`, which takes a list of integers as an argument. The function returns the difference between the smallest and the largest value in the list.
-
-
-```python
-my_list = [1, 2, 3, 4, 5]
-result = range_of_list(my_list))
-print("The range of the list is", result)
-```
-
-<sample-output>
-
-The range of the list is 4
-
-</sample-output>
-
-</programming-exercise>
-
 
 There are many more ways to use lists in Python. The Python [documentation](https://docs.python.org/3/tutorial/datastructures.html) is a good place to start if you want to know more.
 

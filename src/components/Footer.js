@@ -1,118 +1,94 @@
-import React, { useContext } from "react"
+import React from "react"
 import styled from "styled-components"
-import BackgroundImage from "../images/banner.svg"
-import { Card, CardContent } from "@material-ui/core"
 import { withTranslation } from "react-i18next"
 import withSimpleErrorBoundary from "../util/withSimpleErrorBoundary"
 import CourseSettings from "../../course-settings"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faGithub } from "@fortawesome/free-brands-svg-icons"
-import PagesContext from "../contexes/PagesContext"
-
-const StyledIcon = styled(FontAwesomeIcon)`
-  color: black;
-  margin-bottom: 1rem;
-  margin: 1rem;
-`
-
-const SocialContainer = styled.div``
-
-const ContentContainer = styled.div`
-  padding: 1rem 0;
-`
-
-const GithubContainer = styled.div`
-  padding-top: 1rem;
-  a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-`
-
-const ButtonContainer = styled.div`
-  padding: 1rem 0;
-`
 
 const FooterWrapper = styled.footer`
-  height: 35rem;
-  position: relative;
-  a {
-    color: #006fe6;
-  }
-`
-
-const FooterBackground = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url(${BackgroundImage});
-  filter: invert(1) grayscale(1) brightness(1.5) opacity(0.5);
-  z-index: -50000;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
 `
 
 const FooterContent = styled.div`
+  width: min(100% - 2.5rem, var(--content-width));
+  margin: 0 auto;
+  padding: 2rem 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+
+  a {
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--color-primary-strong);
+  }
 `
 
-const StyledCard = styled(Card)`
-  width: 90%;
-  max-width: 800px;
-`
-
-const StyledCardContent = styled(CardContent)`
+const Brand = styled.div`
+  display: flex;
   flex-direction: column;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  strong {
+    color: var(--color-text);
+  }
 `
 
-const Footer = ({ t }) => {
-  const pagesContextValue = useContext(PagesContext)
-  const filePath = pagesContextValue?.current?.filePath
+const Links = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`
 
-  return (
-    <FooterWrapper>
-      <FooterBackground />
-      <FooterContent>
-        <StyledCard>
-          <StyledCardContent>
-            <GithubContainer>
-              <a
-                href={CourseSettings.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <StyledIcon icon={faGithub} size="3x" title={t("footer-src")} />
-                <div>{t("footer-src")}</div>
-              </a>
-            </GithubContainer>
+const IconLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+`
 
-            <div>
-                <a
-                  href="https://github.com/dipaish/programming-24/blob/main/license.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  © {new Date().getFullYear()} Apache License, Version 2.0 & Creative Commons BY-NC-SA 4.0
-                </a>
-            </div>
-          </StyledCardContent>
-        </StyledCard>
-
-
-
-      </FooterContent>
-    </FooterWrapper>
-  )
-}
+const Footer = ({ t }) => (
+  <FooterWrapper>
+    <FooterContent>
+      <Brand>
+        <strong>{CourseSettings.name}</strong>
+        <span>{CourseSettings.subtitle}</span>
+      </Brand>
+      <Links>
+        <li>
+          <IconLink
+            href={CourseSettings.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FontAwesomeIcon icon={faGithub} aria-hidden="true" />
+            {t("footer-src")}
+          </IconLink>
+        </li>
+        <li>
+          <a
+            href={`${CourseSettings.githubUrl}/blob/main/license.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            © {new Date().getFullYear()} Apache 2.0 &amp; CC BY-NC-SA 4.0
+          </a>
+        </li>
+      </Links>
+    </FooterContent>
+  </FooterWrapper>
+)
 
 export default withTranslation("common")(withSimpleErrorBoundary(Footer))

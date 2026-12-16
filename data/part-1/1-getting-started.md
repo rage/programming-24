@@ -53,12 +53,6 @@ SyntaxError: invalid syntax
 
 In summary, if you want to print text, the text must all be encased in quotation marks or Python will not interpret it correctly.
 
-<in-browser-programming-exercise name="Emoticon" tmcname="part01-01_emoticon" height="300px">
-
-Please write a program which prints out an emoticon: :-)
-
-</in-browser-programming-exercise>
-
 ## A program of multiple commands
 
 Multiple commands written in succession will be executed in order from first to last.
@@ -78,42 +72,6 @@ First we will practice using the print command.
 This program prints three lines of text on the screen.
 
 </sample-output>
-
-<in-browser-programming-exercise name="Fix the code: Seven Brothers" tmcname="part01-02_seven_brothers">
-
-"Seitsemän veljestä" is one of the first novels ever written in Finnish. It is the story of seven orphaned brothers learning to make their way in the world ([read more on Wikipedia](https://en.wikipedia.org/wiki/Seitsem%C3%A4n_veljest%C3%A4)).
-
-This program is supposed to print out the names of the brothers in alphabetical order, but it's not working quite right yet. Please fix the program so that the names are printed in the correct order.
-
-
-```python
-print("Simeoni")
-print("Juhani")
-print("Eero")
-print("Lauri")
-print("Aapo")
-print("Tuomas")
-print("Timo")
-```
-
-</in-browser-programming-exercise>
-
-
-<in-browser-programming-exercise name="Row, Row, Row Your Boat" tmcname="part01-03_row_your_boat">
-
-Please write a program which prints out the following lines exactly as they are written here, punctuation and all:
-
-<sample-output>
-
-Row, row, row your boat,
-Gently down the stream.
-Merrily, merrily, merrily, merrily,
-Life is but a dream.
-
-</sample-output>
-
-</in-browser-programming-exercise>
-
 
 ## Arithmetic operations
 
@@ -181,43 +139,6 @@ Short comments can also be added to the end of a line:
 print("Hours in a year:")
 print(365*24) # 365 days, 24 hours in each day
 ```
-
-<in-browser-programming-exercise name="Minutes in a year" tmcname="part01-04_minutes_in_a_year">
-
-Please write a program which prints out the number of minutes in a year. Use Python code to perform the calculation, as in the previous code example.
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Print some code" tmcname="part01-05_print_code">
-
-Thus far, you have probably used double quotation marks `"` to print out strings. In addition to the double quotation marks, Python also accepts single quotation marks `'`.
-
-This comes in handy if you ever want to print out the actual quotation marks themselves:
-
-```python
-
-print('"Come right back!", shouted the police officer.')
-
-```
-
-<sample-output>
-
-"Come right back!", shouted the police officer.
-
-</sample-output>
-
-Please write a program which prints out the following:
-
-<sample-output>
-
-print("Hello there!")
-
-</sample-output>
-
-
-
-</in-browser-programming-exercise>
-
 
 <!--
 

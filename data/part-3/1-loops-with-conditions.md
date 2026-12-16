@@ -15,13 +15,11 @@ After this section
 </text-box>
 
 <!--the same text is in sections 3-1, 5-1 and 6-1, check them all if you're changing this-->
-<text-box variant='hint' name="About the exercises on this course">
+<text-box variant='hint' name="About the practice tasks on this course">
 
-Becoming a proficient programmer requires a lot of practice, sometimes even quite mechanical practice. It also involves developing problem solving skills and applying intuition. This is why there are a lot of exercises of different kinds on this course. Some of them ask you to quite straightforwardly apply what you have learnt in the material, but some of them are intentionally more challenging and open-ended.
+Becoming a proficient programmer requires a lot of practice, sometimes even quite mechanical practice. It also involves developing problem solving skills and applying intuition. This is why every part of this course ends with a set of practice tasks. Some of them ask you to quite straightforwardly apply what you have learnt in the material, but some of them are intentionally more challenging and open-ended.
 
-Some of the exercises might at first seem overwhelming, but this is nothing to worry about. None of the exercises is strictly mandatory, and in fact _you need only 25 % of the points from each part to pass the course._ You can find more details about passing the course on the [page on grading](/grading-and-exams).
-
-**The exercises are not in any specific order of difficulty.** Each section usually introduces some new programming concepts, and these are then practised with both simpler and more complicated exercises. **If you come across an exercise that feels too difficult, move on to the next one.** You can always come back to the more difficult exercises if you have time later.
+You can solve the practice tasks directly in your browser on the course pages, or in your GitHub Codespace. **If you come across a task that feels too difficult, move on to the next one.** You can always come back to the more difficult tasks if you have time later.
 
 When the going inevitably gets tough, a word of consolation: a task that seems impossibly difficult this week will likely feel rather easy in about four weeks' time.
 
@@ -144,55 +142,6 @@ Here, the value of the variable `number` never changes. The program is stuck in 
 
 </sample-output>
 
-<in-browser-programming-exercise name="Print numbers" tmcname="part03-01_print_numbers">
-
-Please write a program which prints out all the even numbers between two and thirty, using a loop. Print each number on a separate line.
-
-The beginning of your output should look like this:
-
-<sample-output>
-2
-4
-6
-8
-etc...
-</sample-output>
-
-</in-browser-programming-exercise>
-
-
-<in-browser-programming-exercise name="Fix the code: Countdown" tmcname="part03-02_countdown">
-
-The program below has some syntactic issues:
-
-```python
-print("Are you ready?")
-number = int(input("Please type in a number: "))
-while number = 0:
-print(number)
-print("Now!")
-```
-
-Please fix it so that it prints out the following:
-
-<sample-output>
-
-Are you ready?
-Please type in a number: **5**
-5
-4
-3
-2
-1
-Now!
-
-</sample-output>
-
-This exercise is similar to the countdown exercise in the last section, but please don't use a `while True` loop this time round!
-
-
-</in-browser-programming-exercise>
-
 ## Writing conditions
 
 Any Boolean expression or combination thereof is a valid condition in a loop. For example, the following program prints out every third number, but only as long as the number is less than 100 and not divisible by 5:
@@ -250,27 +199,9 @@ Please type in a number: **4**
 
 In any other case the loop gets executed endlessly, as there is no way the variable could then ever equal 10. For example 3 or 12 are inputs that would end in an infinite loop.
 
-<in-browser-programming-exercise name="Numbers" tmcname="part03-03_numbers">
-
-Please write a program which asks the user for a number. The program then prints out all integer numbers greater than zero but smaller than the input.
-
-<sample-output>
-
-Upper limit: **5**
-1
-2
-3
-4
-
-</sample-output>
-
-Please don't use the value `True` as the condition of your `while` loop in this exercise!
-
-</in-browser-programming-exercise>
-
 ## Debugging tips
 
-Imagine you are writing some slightly more complicated program, such as the one in the next exercise, _Powers of two_. The first efforts could look like this:
+Imagine you are writing some slightly more complicated program, such as one which prints out the powers of two. The first efforts could look like this:
 
 ```python
 limit = int(input("Upper limit:"))
@@ -296,7 +227,7 @@ while number == limit:
 ```
 When the program works with the one hard-coded input, it is easy to test it with other hard-coded inputs as well. When it seems to work correctly all round, it can be tested with input from the user.
 
-This trick works with many of the tests that the exercises on this course are graded with. If the test tells you that the program works incorrectly when the input is, say, 42, that input can be hard-coded into the program while you look for the source of the bug:
+This trick works well with automatic tests, such as the checks in the practice tasks. If the test tells you that the program works incorrectly when the input is, say, 42, that input can be hard-coded into the program while you look for the source of the bug:
 
 ```python
 # the test said the program works incorrectly when the input is 42
@@ -323,114 +254,6 @@ All you need to do to use the visualisation tool is to copy your code and paste 
 More experienced programmers are rarely heavy users of the visualisation tool, but for a beginner it can be a valuable aid. Programming as a discipline has little room for luck or chance. It is essential that a programmer understands what values are created by their code at any given moment in the execution. If the values stored in variables are not as expected, there is most likely a bug in the program.
 
 The visualisation tool and debugging print statements are both great ways for a programmer to see with their own eyes that a program does exactly what was expected of it.
-
-<in-browser-programming-exercise name="Powers of two" tmcname="part03-04_powers_of_two">
-
-Please write a program which asks the user to type in an upper limit. The program then prints out numbers so that each subsequent number is the previous one doubled, starting from the number 1. That is, the program prints out powers of two in order.
-
-The execution of the program finishes when the next number to be printed would be greater than the limit set by the user. No numbers greater than the limit should be printed.
-
-<sample-output>
-
-Upper limit: **8**
-1
-2
-4
-8
-
-</sample-output>
-
-<sample-output>
-
-Upper limit: **20**
-1
-2
-4
-8
-16
-
-</sample-output>
-
-<sample-output>
-
-Upper limit: **100**
-1
-2
-4
-8
-16
-32
-64
-
-</sample-output>
-
-Please don't use the value `True` as the condition of your `while` loop in this exercise!
-
-**What are powers of two?** The first power of two is the number 1. The next one is 1 times 2, which is 2. The next is 2 times 2, which is 4. The next is 4 times 2, which is 8, and so forth. Each power in the sequence is multiplied by two to produce the next one.
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="Powers of base n" tmcname="part03-05_powers_of_base_n">
-
-Please change the program from the previous exercise so that the user gets to input also the base which is multiplied (in the previous program the base was always 2). 
-
-<sample-output>
-
-Upper limit: **27**
-Base: **3**
-1
-3
-9
-27
-
-</sample-output>
-
-<sample-output>
-
-Upper limit: **1234567**
-Base: **10**
-1
-10
-100
-1000
-10000
-100000
-1000000
-
-</sample-output>
-
-Please don't use the value `True` as the condition of your `while` loop in this exercise!
-
-</in-browser-programming-exercise>
-
-<in-browser-programming-exercise name="The sum of consecutive numbers, version 1" tmcname="part03-06_consecutive_sum_v1">
-
-Please write a program which asks the user to type in a limit. The program then calculates the sum of consecutive numbers (1 + 2 + 3 + ...) until the sum is at least equal to the limit set by the user. The program should function as follows:
-
-<sample-output>
-
-Limit: **2**
-3
-
-</sample-output>
-
-<sample-output>
-
-Limit: **10**
-10
-
-</sample-output>
-
-<sample-output>
-
-Limit: **18**
-21
-
-</sample-output>
-
-If you have trouble understanding how the desired output is calculated, the sample outputs in the next exercise may help. You may assume the number typed in by the user is always equal to 2 or higher.
-
-</in-browser-programming-exercise>
 
 ## Building strings
 
@@ -481,36 +304,7 @@ You have received the grade 4 from the course Introduction to Programming
 
 In the previous exercise you calculated the sum of consecutive numbers by always adding a new value inside a loop.
 
-The exact same idea applies to strings as well: you can add new parts to a string within a loop. This technique should be useful in the following exercise.
-
-<in-browser-programming-exercise name="The sum of consecutive numbers, version 2" tmcname="part03-07_consecutive_sum_v2">
-
-Please write a new version of the program in the previous exercise. In addition to the result it should also print out the calculation performed:
-
-<sample-output>
-
-Limit: **2**
-The consecutive sum: 1 + 2 = 3
-
-</sample-output>
-
-<sample-output>
-
-Limit: **10**
-The consecutive sum: 1 + 2 + 3 + 4 = 10
-
-</sample-output>
-
-<sample-output>
-
-Limit: **18**
-The consecutive sum: 1 + 2 + 3 + 4 + 5 + 6 = 21
-
-</sample-output>
-
-You may assume the number typed in by the user is always equal to 2 or higher.
-
-</in-browser-programming-exercise>
+The exact same idea applies to strings as well: you can add new parts to a string within a loop. This technique should be useful in the practice tasks at the end of this part.
 
 <!---
 A quiz to review the contents of this section:
